@@ -1,0 +1,31 @@
+{
+  "policy_set": "ZIA Secure Internet Access Reference",
+  "default_action": "block_high_risk_allow_business_required",
+  "policies": [
+    {
+      "name": "Block high risk categories",
+      "users": ["all"],
+      "destinations": ["malware", "phishing", "command-and-control", "anonymizers"],
+      "action": "block",
+      "log_to_siem": true
+    },
+    {
+      "name": "Allow business SaaS with inspection",
+      "users": ["corporate-users"],
+      "destinations": ["approved-saas"],
+      "action": "allow",
+      "ssl_inspection": true,
+      "casb_control": true,
+      "dlp_control": true,
+      "log_to_siem": true
+    },
+    {
+      "name": "Block personal file sharing uploads",
+      "users": ["all"],
+      "destinations": ["personal-cloud-storage"],
+      "action": "block-upload",
+      "dlp_control": true,
+      "log_to_siem": true
+    }
+  ]
+}

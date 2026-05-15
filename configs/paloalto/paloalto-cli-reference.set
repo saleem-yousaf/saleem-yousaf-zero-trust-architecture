@@ -1,0 +1,23 @@
+# Palo Alto NGFW reference configuration commands - sanitize before use
+set zone vpn-corp network layer3 tunnel.10
+set zone vpn-admin network layer3 tunnel.20
+set zone app-zone network layer3 ethernet1/2
+set zone data-zone network layer3 ethernet1/3
+set zone mgmt-zone network layer3 ethernet1/4
+set zone soc-zone network layer3 ethernet1/5
+
+set address VPN-CORP-POOL ip-netmask 10.90.10.0/24
+set address VPN-ADMIN-POOL ip-netmask 10.90.20.0/24
+set address APP-SERVERS ip-netmask 10.50.10.0/24
+set address DB-SERVERS ip-netmask 10.50.20.0/24
+set address BASTION-HOSTS ip-netmask 10.40.20.0/24
+set address SIEM-COLLECTORS ip-netmask 10.60.10.0/24
+
+set rulebase security rules ALLOW-VPN-CORP-TO-APP from vpn-corp to app-zone source VPN-CORP-POOL destination APP-SERVERS application ssl service application-default action allow log-end yes
+set rulebase security rules ALLOW-ADMIN-TO-BASTION from vpn-admin to mgmt-zone source VPN-ADMIN-POOL destination BASTION-HOSTS application [ ssh ms-rdp ssl ] service application-default action allow log-end yes
+set rulebase security rules ALLOW-APP-TO-DB from app-zone to data-zone source APP-SERVERS destination DB-SERVERS application postgresql service application-default action allow log-end yes
+set rulebase security rules ALLOW-FIREWALL-LOGS-TO-SIEM from any to soc-zone source any destination SIEM-COLLECTORS application syslog service application-default action allow log-end yes
+set rulebase security rules DENY-ANY-ANY-ZERO-TRUST from any to any source any destination any application any service any action deny log-end yes
+
+set rulebase nat rules SNAT-APP-EGRESS from app-zone to untrust source APP-SERVERS destination any service any source-translation dynamic-ip-and-port interface-address interface ethernet1/1
+set rulebase nat rules DNAT-WEB-PERIMETER from untrust to perimeter source any destination PUBLIC-WAF-VIP service service-https destination-translation translated-address INTERNAL-WAF-IP

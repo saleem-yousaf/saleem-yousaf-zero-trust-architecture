@@ -1,0 +1,6 @@
+aws_region          = "eu-west-2"
+environment         = "prod"
+hub_vpc_cidr        = "10.10.0.0/16"
+app_vpc_cidr        = "10.20.0.0/16"
+siem_collector_cidr = "10.60.10.0/24"
+allowed_admin_cidr  = "10.90.20.0/24"

@@ -1,0 +1,25 @@
+{
+  "app_segments": [
+    {
+      "name": "finance-erp-prod",
+      "domain_names": ["finance.internal.example"],
+      "tcp_ports": [443],
+      "server_groups": ["aws-prod-app-connectors"],
+      "access_policy": "finance-users-managed-devices-only"
+    },
+    {
+      "name": "supplier-support-portal",
+      "domain_names": ["support.internal.example"],
+      "tcp_ports": [443, 22],
+      "server_groups": ["azure-prod-app-connectors"],
+      "access_policy": "approved-suppliers-time-bound"
+    },
+    {
+      "name": "admin-bastion-access",
+      "domain_names": ["bastion.internal.example"],
+      "tcp_ports": [443, 22, 3389],
+      "server_groups": ["management-connectors"],
+      "access_policy": "privileged-admins-pam-mfa-certificate"
+    }
+  ]
+}

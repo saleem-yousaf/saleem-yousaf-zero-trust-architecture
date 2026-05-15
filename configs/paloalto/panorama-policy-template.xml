@@ -1,0 +1,36 @@
+<!-- Sanitized Palo Alto Panorama reference snippet. Import only after validation. -->
+<security-rules>
+  <entry name="ALLOW-VPN-CORP-TO-APP-HTTPS">
+    <from><member>vpn-corp</member></from>
+    <to><member>app-zone</member></to>
+    <source><member>VPN-CORP-POOL</member></source>
+    <destination><member>APP-SERVERS</member></destination>
+    <application><member>ssl</member><member>web-browsing</member></application>
+    <service><member>application-default</member></service>
+    <action>allow</action>
+    <log-start>no</log-start>
+    <log-end>yes</log-end>
+    <profile-setting><group><member>STRICT-THREAT-PROFILE</member></group></profile-setting>
+  </entry>
+  <entry name="ALLOW-APP-TO-DB-POSTGRES">
+    <from><member>app-zone</member></from>
+    <to><member>data-zone</member></to>
+    <source><member>APP-SERVERS</member></source>
+    <destination><member>DB-SERVERS</member></destination>
+    <application><member>postgresql</member></application>
+    <service><member>application-default</member></service>
+    <action>allow</action>
+    <log-end>yes</log-end>
+    <profile-setting><group><member>STRICT-THREAT-PROFILE</member></group></profile-setting>
+  </entry>
+  <entry name="DENY-ANY-ANY-ZERO-TRUST">
+    <from><member>any</member></from>
+    <to><member>any</member></to>
+    <source><member>any</member></source>
+    <destination><member>any</member></destination>
+    <application><member>any</member></application>
+    <service><member>any</member></service>
+    <action>deny</action>
+    <log-end>yes</log-end>
+  </entry>
+</security-rules>

@@ -1,0 +1,11 @@
+source,log_type,transport,port,parser,priority,use_case
+Palo Alto NGFW,traffic/threat/url/vpn,syslog_tls,6514,pan-os,critical,firewall threat detection and VPN abuse
+Panorama,admin/config,syslog_tls,6514,panorama,high,firewall governance and change monitoring
+FortiGate,traffic/utm/vpn,syslog_tls,6514,fortigate,critical,edge and internal segmentation monitoring
+FortiAnalyzer,analytics/reporting,api,443,fortianalyzer,high,fortinet analytics and investigation
+Zscaler ZIA,web/dns/dlp,nss/api,443,zscaler_zia,critical,secure web gateway and DLP
+Zscaler ZPA,private access,nss/api,443,zscaler_zpa,critical,zero trust private app access
+AWS CloudTrail,cloud audit,api/s3,443,aws_cloudtrail,critical,cloud account compromise
+AWS GuardDuty,threat findings,eventbridge,443,aws_guardduty,critical,malware and threat findings
+Azure Activity Log,cloud audit,eventhub,5671,azure_activity,critical,azure control plane monitoring
+Microsoft Entra ID,identity,api,443,entra_id,critical,MFA and risky sign-in monitoring

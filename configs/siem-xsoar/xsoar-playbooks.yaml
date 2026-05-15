@@ -1,0 +1,45 @@
+playbooks:
+  - name: phishing_response
+    trigger: SIEM alert or mailbox report
+    steps:
+      - extract_iocs
+      - enrich_url_domain_ip
+      - detonate_attachment
+      - block_malicious_url_in_zia
+      - block_ioc_on_paloalto
+      - create_servicenow_ticket
+      - notify_soc_channel
+    approval_required: false
+
+  - name: vpn_bruteforce_response
+    trigger: excessive failed VPN logins
+    steps:
+      - enrich_source_ip
+      - correlate_identity_events
+      - check_geo_velocity
+      - disable_user_if_high_confidence
+      - block_source_ip_on_firewall
+      - open_incident_case
+    approval_required: true
+
+  - name: cloud_compromise_response
+    trigger: AWS GuardDuty or Azure Defender critical finding
+    steps:
+      - enrich_cloud_asset
+      - collect_recent_api_activity
+      - disable_suspect_key_or_identity
+      - quarantine_workload_security_group
+      - notify_cloud_secops
+      - create_major_incident_if_required
+    approval_required: true
+
+  - name: malware_callback_response
+    trigger: firewall C2 or DNS security alert
+    steps:
+      - enrich_domain_ip_hash
+      - identify_internal_source
+      - query_endpoint_telemetry
+      - isolate_endpoint
+      - block_destination_on_firewalls_and_zia
+      - create_incident_report
+    approval_required: false
